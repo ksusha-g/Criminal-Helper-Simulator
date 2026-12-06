@@ -1,4 +1,5 @@
 screen alchemy_screen(alchemy):
+
     modal True
 
     draggroup:
@@ -46,8 +47,8 @@ screen alchemy_screen(alchemy):
                     ypos alchemy.ingredients["mandrake"]["y"]
 
                     add "mandrake.jpg":
-                        xsize 500
-                        ysize 500
+                        xsize 200
+                        ysize 200
 
             drag:
                 drag_name "mandrake"
@@ -59,21 +60,25 @@ screen alchemy_screen(alchemy):
                 ypos alchemy.ingredients["mandrake"]["y"]
 
                 add "mandrake.jpg":
-                    xsize 500
-                    ysize 500
+                    xsize 200
+                    ysize 200
 
     text "Полынь: [alchemy.ingredients['sagebrush']['count']]":
         xalign 0.8
-        yalign 0.28
+        yalign 0.3
         size 25
         color "#ffffff"
 
     text "Корень мандрагоры: [alchemy.ingredients['mandrake']['count']]":
-        xalign 0.85
-        yalign 0.38
+        xalign 0.05
+        yalign 0.3
         size 25
         color "#ffffff"
 
+    textbutton "Recipefc":
+        xalign 0.5
+        yalign 0.2
+        action Show('recipes_page1')
 
 
     textbutton 'Вернуться к прилавку':
