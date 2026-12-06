@@ -15,11 +15,30 @@
         "help_text": "Соедините точки одной линией, не пересекая ее."
     },
 
-    "alchemy": {
+    "alchemy_heal": {
+    "minigame_type": "alchemy",
+    "payment": 20,
+    "reputation": 10,
+    "persuade": false,
+    "help_text": "Смешайте ингредиенты в нужных пропорциях",
+    "target_recipe": "heal"
+    },
+
+    "alchemy_kill": {
         "minigame_type": "alchemy",
         "payment": 20,
         "reputation": 10,
         "persuade": false,
-        "help_text": "Смешайте игредиенты в нужных пропорциях"
+        "help_text": "Смешайте ингредиенты в нужных пропорциях",
+        "target_recipe": "kill"
+    },
+
+    "alchemy_truth": {
+        "minigame_type": "alchemy",
+        "payment": 20,
+        "reputation": 10,
+        "persuade": false,
+        "help_text": "Смешайте ингредиенты в нужных пропорциях",
+        "target_recipe": "truth"
     }
 }
