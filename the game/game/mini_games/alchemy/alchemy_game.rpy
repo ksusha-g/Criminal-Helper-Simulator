@@ -84,7 +84,7 @@ screen alchemy_screen(alchemy):
     textbutton "Recipefc":
         xalign 0.5
         yalign 0.2
-        action Show('recipes_page1')
+        action Show('recipes_book', alchemy=alchemy)
 
 
     textbutton "Приготовить зелье":
@@ -112,7 +112,7 @@ screen alchemy_screen(alchemy):
                 color "#ff5555"
 
 
-    textbutton 'Вернуться к прилавку':
+    textbutton "Вернуться к прилавку":
         xalign 0.5
         yalign 0.9
-        action Return('exit')
+        action [Hide("recipes_book"), Return("exit")]

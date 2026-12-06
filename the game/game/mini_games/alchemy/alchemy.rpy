@@ -29,10 +29,21 @@ init python:
                 "truth": {"sagebrush": 5, "mandrake": 0}
             }
 
+            self.ingredient_names = {
+                "sagebrush": "Полынь",
+                "mandrake": "Корень мандрагоры"
+            }
+
             self.recipe_names = {
                 "heal": "Лечебное зелье",
                 "kill": "Смертельное зелье",
                 "truth": "Зелье правды"
+            }
+
+            self.recipe_descriptions = {
+                "heal": "Зелье, восстанавливающее силы и исцеляющее раны.",
+                "kill": "Опасное зелье, способное лишить жизни.",
+                "truth": "Зелье, заставляющее выпившего говорить правду."
             }
 
             if self.target_recipe not in self.recipes:
