@@ -11,8 +11,8 @@ init python:
                 },
                 "mandrake": { #мандрагора
                     "count": 3,
-                    "x": 1100,
-                    "y": 500
+                    "x": 100,
+                    "y": 70
                 } 
             } 
 
@@ -20,6 +20,20 @@ init python:
                 "sagebrush": 0,
                 "mandrake": 0
             }
+
+            self.recipes = {
+                "heal" : {"sagebrush": 1,
+                    "mandrake": 1
+                },
+                "kill": {"sagebrush": 3,
+                    "mandrake": 1
+                },
+                "truth": {"sagebrush": 5,
+                    "mandrake": 0
+                }
+            }
+
+            self.success = None
 
         def add_to_cauldron(self, ingredient):
             if ingredient not in self.ingredients:
@@ -46,3 +60,12 @@ init python:
             y = self.ingredients[ingredient]["y"]
             drags[0].snap(x, y)
             renpy.restart_interaction()
+
+        def make_poison(self):
+
+            for key, value in self.recipes.items():
+                if self.cauldron == value:
+                    self.success = key
+                    break
+
+            return self.success
