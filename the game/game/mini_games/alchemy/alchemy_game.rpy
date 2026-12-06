@@ -2,6 +2,12 @@ screen alchemy_screen(alchemy):
 
     modal True
 
+    text "Заказ: [alchemy.recipe_names[alchemy.target_recipe]]":
+        xalign 0.5
+        yalign 0.05
+        size 35
+        color "#ffffff"
+
     draggroup:
     
         drag:
@@ -28,7 +34,7 @@ screen alchemy_screen(alchemy):
 
             drag:
                 drag_name "sagebrush"
-                draggable True
+                draggable (alchemy.state != MiniGameState.FINISHED)
                 droppable False
                 dragged alchemy.ingredient_dropped
 
@@ -52,7 +58,7 @@ screen alchemy_screen(alchemy):
 
             drag:
                 drag_name "mandrake"
-                draggable True
+                draggable (alchemy.state != MiniGameState.FINISHED)
                 droppable False
                 dragged alchemy.ingredient_dropped
 
@@ -79,6 +85,31 @@ screen alchemy_screen(alchemy):
         xalign 0.5
         yalign 0.2
         action Show('recipes_page1')
+
+
+    textbutton "Приготовить зелье":
+        xalign 0.5
+        yalign 0.8
+        action Function(alchemy.make_poison)
+        sensitive (alchemy.state != MiniGameState.FINISHED)
+
+    if alchemy.state == MiniGameState.FINISHED:
+
+        if alchemy.success is not None:
+
+            text "Получено: [alchemy.recipe_names[alchemy.success]]":
+                xalign 0.5
+                yalign 0.7
+                size 30
+                color "#ffffff"
+
+        else:
+
+            text "Не удалось приготовить зелье":
+                xalign 0.5
+                yalign 0.7
+                size 30
+                color "#ff5555"
 
 
     textbutton 'Вернуться к прилавку':

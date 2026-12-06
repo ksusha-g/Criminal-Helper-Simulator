@@ -3,6 +3,8 @@ init python:
         def __init__(self, task):
             super().__init__(task)
 
+            self.target_recipe = task.target_recipe
+
             self.ingredients = {
                 "sagebrush": { #полынь
                     "count": 6,
@@ -22,20 +24,32 @@ init python:
             }
 
             self.recipes = {
-                "heal" : {"sagebrush": 1,
-                    "mandrake": 1
-                },
-                "kill": {"sagebrush": 3,
-                    "mandrake": 1
-                },
-                "truth": {"sagebrush": 5,
-                    "mandrake": 0
-                }
+                "heal" : {"sagebrush": 1, "mandrake": 1},
+                "kill": {"sagebrush": 3, "mandrake": 1},
+                "truth": {"sagebrush": 5, "mandrake": 0}
             }
+
+            self.recipe_names = {
+                "heal": "Лечебное зелье",
+                "kill": "Смертельное зелье",
+                "truth": "Зелье правды"
+            }
+
+            if self.target_recipe not in self.recipes:
+                raise ValueError(
+                    f"Неизвестный рецепт: {self.target_recipe}"
+                )
 
             self.success = None
 
+
         def add_to_cauldron(self, ingredient):
+            if self.state == MiniGameState.FINISHED:
+                return False
+
+            if self.state == MiniGameState.READY:
+                self.state = MiniGameState.RUNNING
+
             if ingredient not in self.ingredients:
                 return False
 
@@ -46,6 +60,7 @@ init python:
             self.cauldron[ingredient] += 1
 
             return True
+
 
         def ingredient_dropped(self, drags, drop):
             if not drags:
@@ -61,11 +76,26 @@ init python:
             drags[0].snap(x, y)
             renpy.restart_interaction()
 
+
         def make_poison(self):
+            if self.state == MiniGameState.FINISHED:
+                return
+
+            self.success = None
 
             for key, value in self.recipes.items():
                 if self.cauldron == value:
                     self.success = key
                     break
 
-            return self.success
+            self.finish(self.evaluate_result())
+
+
+        def evaluate_result(self):
+            if self.success == self.target_recipe:
+                return MiniGameResult.GOOD
+
+            if self.success is not None:
+                return MiniGameResult.MEDIUM
+
+            return MiniGameResult.BAD
