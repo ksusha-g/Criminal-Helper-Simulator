@@ -6,16 +6,24 @@ init python:
             self.target_recipe = task.target_recipe
 
             self.ingredients = {
-                "sagebrush": { #полынь
+                "sagebrush": {
+                    "name": "Полынь",
                     "count": 6,
                     "x": 1400,
-                    "y": 100
+                    "y": 100,
+                    "image": "sagebrush.webp",
+                    "width": None,
+                    "height": None
                 },
-                "mandrake": { #мандрагора
+                "mandrake": {
+                    "name": "Корень мандрагоры",
                     "count": 3,
                     "x": 100,
-                    "y": 70
-                } 
+                    "y": 70,
+                    "image": "mandrake.jpg",
+                    "width": 200,
+                    "height": 200
+                }
             } 
 
             self.cauldron = {
@@ -27,11 +35,6 @@ init python:
                 "heal" : {"sagebrush": 1, "mandrake": 1},
                 "kill": {"sagebrush": 3, "mandrake": 1},
                 "truth": {"sagebrush": 5, "mandrake": 0}
-            }
-
-            self.ingredient_names = {
-                "sagebrush": "Полынь",
-                "mandrake": "Корень мандрагоры"
             }
 
             self.recipe_names = {

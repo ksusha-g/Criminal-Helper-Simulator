@@ -43,7 +43,7 @@ screen recipes_book(alchemy):
 
                 if count > 0:
 
-                    text "[alchemy.ingredient_names[ingredient]]: [count]":
+                    text "[alchemy.ingredients[ingredient]['name']]: [count]":
                         size 22
 
         hbox:

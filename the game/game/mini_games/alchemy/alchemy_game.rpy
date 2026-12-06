@@ -9,7 +9,7 @@ screen alchemy_screen(alchemy):
         color "#ffffff"
 
     draggroup:
-    
+
         drag:
             drag_name "cauldron"
             draggable False
@@ -21,65 +21,77 @@ screen alchemy_screen(alchemy):
             add "cauldron.webp":
                 zoom 3.0
 
-        if alchemy.ingredients["sagebrush"]["count"] > 0:
-            if alchemy.ingredients["sagebrush"]["count"] > 1:
+        for ingredient, data in alchemy.ingredients.items():
+
+            if data["count"] > 0:
+
+                if data["count"] > 1:
+
+                    drag:
+                        drag_name (ingredient + "_stack")
+                        draggable False
+                        droppable False
+
+                        xpos data["x"]
+                        ypos data["y"]
+
+                        add data["image"]:
+                            xsize data["width"]
+                            ysize data["height"]
+
                 drag:
-                    draggable False
+                    drag_name ingredient
+                    draggable (alchemy.state != MiniGameState.FINISHED)
                     droppable False
+                    dragged alchemy.ingredient_dropped
 
-                    xpos alchemy.ingredients["sagebrush"]["x"]
-                    ypos alchemy.ingredients["sagebrush"]["y"]
+                    xpos data["x"]
+                    ypos data["y"]
 
-                    add "sagebrush.webp"
+                    add data["image"]:
+                        xsize data["width"]
+                        ysize data["height"]
 
-            drag:
-                drag_name "sagebrush"
-                draggable (alchemy.state != MiniGameState.FINISHED)
-                droppable False
-                dragged alchemy.ingredient_dropped
+    for ingredient, data in alchemy.ingredients.items():
 
-                xpos alchemy.ingredients["sagebrush"]["x"]
-                ypos alchemy.ingredients["sagebrush"]["y"]
+        text "[data['name']]: [data['count']]":
+            xpos data["x"]
+            ypos (data["y"] + 220)
+            size 25
+            color "#ffffff"
 
-                add "sagebrush.webp"
-
-        if alchemy.ingredients["mandrake"]["count"] > 0:
-            if alchemy.ingredients["mandrake"]["count"] > 1:
-                drag:
-                    draggable False
-                    droppable False
-
-                    xpos alchemy.ingredients["mandrake"]["x"]
-                    ypos alchemy.ingredients["mandrake"]["y"]
-
-                    add "mandrake.jpg":
-                        xsize 200
-                        ysize 200
-
-            drag:
-                drag_name "mandrake"
-                draggable (alchemy.state != MiniGameState.FINISHED)
-                droppable False
-                dragged alchemy.ingredient_dropped
-
-                xpos alchemy.ingredients["mandrake"]["x"]
-                ypos alchemy.ingredients["mandrake"]["y"]
-
-                add "mandrake.jpg":
-                    xsize 200
-                    ysize 200
-
-    text "Полынь: [alchemy.ingredients['sagebrush']['count']]":
-        xalign 0.8
-        yalign 0.3
-        size 25
-        color "#ffffff"
-
-    text "Корень мандрагоры: [alchemy.ingredients['mandrake']['count']]":
+    
+    frame:
         xalign 0.05
-        yalign 0.3
-        size 25
-        color "#ffffff"
+        yalign 0.65
+
+        xsize 350
+
+        background "#333333cc"
+        padding (20, 15)
+
+        vbox:
+            spacing 10
+
+            text "Содержимое котла":
+                size 28
+                color "#ffffff"
+
+            if not any(alchemy.cauldron.values()):
+
+                text "Котёл пуст":
+                    size 22
+                    color "#aaaaaa"
+
+            else:
+
+                for ingredient, count in alchemy.cauldron.items():
+
+                    if count > 0:
+
+                        text "[alchemy.ingredients[ingredient]['name']]: [count]":
+                            size 22
+                            color "#ffffff"
 
     textbutton "Recipefc":
         xalign 0.5
