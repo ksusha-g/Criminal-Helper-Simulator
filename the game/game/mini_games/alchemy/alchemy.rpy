@@ -76,6 +76,24 @@ init python:
             return True
 
 
+        def is_cauldron_empty(self):
+            return not any(self.cauldron.values())
+
+
+        def clear_cauldron(self):
+
+            if self.state == MiniGameState.FINISHED:
+                return
+
+            if self.is_cauldron_empty():
+                return
+
+            for ingredient in self.cauldron.keys():
+                self.cauldron[ingredient] = 0
+
+            self.state = MiniGameState.READY
+
+
         def ingredient_dropped(self, drags, drop):
             if not drags:
                 return

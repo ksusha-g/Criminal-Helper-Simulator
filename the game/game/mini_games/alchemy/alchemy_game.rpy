@@ -77,7 +77,7 @@ screen alchemy_screen(alchemy):
                 size 28
                 color "#ffffff"
 
-            if not any(alchemy.cauldron.values()):
+            if alchemy.is_cauldron_empty():
 
                 text "Котёл пуст":
                     size 22
@@ -104,6 +104,12 @@ screen alchemy_screen(alchemy):
         yalign 0.8
         action Function(alchemy.make_poison)
         sensitive (alchemy.state != MiniGameState.FINISHED)
+
+    textbutton "Очистить котёл":
+        xalign 0.7
+        yalign 0.8
+        action Function(alchemy.clear_cauldron)
+
 
     if alchemy.state == MiniGameState.FINISHED:
 
