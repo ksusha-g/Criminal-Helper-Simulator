@@ -124,7 +124,4 @@ screen alchemy_screen(alchemy):
                 color "#ff5555"
 
 
-    textbutton "Вернуться к прилавку":
-        xalign 0.5
-        yalign 0.9
-        action [Hide("recipes_book"), Return("exit")]
+    use return_to_counter([Hide("recipes_book"), Return("exit")])
