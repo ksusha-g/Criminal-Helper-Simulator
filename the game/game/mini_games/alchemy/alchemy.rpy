@@ -9,7 +9,7 @@ init python:
                 "sagebrush": {
                     "name": "Полынь",
                     "count": 6,
-                    "x": 1400,
+                    "x": 400,
                     "y": 100,
                     "image": "sagebrush.webp",
                     "width": None,
@@ -19,7 +19,7 @@ init python:
                     "name": "Корень мандрагоры",
                     "count": 3,
                     "x": 100,
-                    "y": 70,
+                    "y": 100,
                     "image": "mandrake.jpg",
                     "width": 200,
                     "height": 200

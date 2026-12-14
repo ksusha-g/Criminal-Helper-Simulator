@@ -7,10 +7,10 @@ screen recipes_book(alchemy):
     $ recipe = alchemy.recipes[recipe_id]
 
     frame:
-        xalign 1.0
+        xalign 0.9
         yalign 0.5
 
-        xsize 400
+        xsize 500
         ysize 600
 
         background "#66604f"
@@ -18,7 +18,7 @@ screen recipes_book(alchemy):
         padding (20, 20)
 
         vbox:
-            spacing 20
+            spacing 30
             xfill True
 
             text "Книга рецептов":

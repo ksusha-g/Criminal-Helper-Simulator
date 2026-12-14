@@ -2,12 +2,6 @@ screen alchemy_screen(alchemy):
 
     modal True
 
-    text "Заказ: [alchemy.recipe_names[alchemy.target_recipe]]":
-        xalign 0.5
-        yalign 0.05
-        size 35
-        color "#ffffff"
-
     draggroup:
 
         drag:
@@ -15,8 +9,8 @@ screen alchemy_screen(alchemy):
             draggable False
             droppable True
 
-            xalign 0.3
-            yalign 0.8
+            xalign 0.5
+            yalign 0.75
 
             add "cauldron.webp":
                 zoom 3.0
@@ -62,12 +56,12 @@ screen alchemy_screen(alchemy):
 
     
     frame:
-        xalign 0.05
-        yalign 0.65
+        xalign 0.2
+        yalign 0.6
 
         xsize 350
 
-        background "#333333cc"
+        background "#323232cc"
         padding (20, 15)
 
         vbox:
@@ -94,19 +88,19 @@ screen alchemy_screen(alchemy):
                             color "#ffffff"
 
     textbutton "Recipefc":
-        xalign 0.5
-        yalign 0.2
+        xalign 0.9
+        yalign 0.8
         action Show('recipes_book', alchemy=alchemy)
 
 
     textbutton "Приготовить зелье":
-        xalign 0.5
-        yalign 0.8
+        xalign 0.2
+        yalign 0.75
         action Function(alchemy.make_poison)
         sensitive (alchemy.state != MiniGameState.FINISHED)
 
     textbutton "Очистить котёл":
-        xalign 0.7
+        xalign 0.2
         yalign 0.8
         action Function(alchemy.clear_cauldron)
 
