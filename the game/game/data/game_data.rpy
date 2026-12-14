@@ -26,7 +26,8 @@ init python:
                     task_data["payment"],
                     task_data["reputation"],
                     task_data["persuade"],
-                    task_data["help_text"]
+                    task_data["help_text"],
+                    task_data.get("target_recipe")
                 )
 
         def load_clients(self, data):

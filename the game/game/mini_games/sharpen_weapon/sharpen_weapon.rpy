@@ -1,4 +1,18 @@
 init python:
+    SHARPEN_WEAPON_AREAS = {
+        'sharpen_weapon_axe': [
+            (500, 290, 300, 300),
+            (800, 290, 300, 300),
+            (650, 590, 300, 140)
+        ],
+        'sharpen_weapon_sword': [
+            (658, 517, 150, 150),
+            (800, 420, 130, 130),
+            (950, 270, 130, 130),
+            (1100, 120, 130, 130),
+            (1250, 20, 110, 110)
+        ],
+    }
     import random
     import math
     
@@ -11,12 +25,13 @@ init python:
             self.is_drawing = False #новое
             self.is_checking = False
 
-            self.weapon_area = weapon_area # область оружия
-
             self.round_number = 1
             self.max_rounds = 3
 
             self.mistakes = 0
+
+            self.weapon_image = self.select_weapon_image()
+            self.weapon_areas = SHARPEN_WEAPON_AREAS[self.weapon_image]
 
             #координаты линии
             self.coordinates = []
@@ -35,14 +50,9 @@ init python:
 
         #выбор оружия
         def select_weapon_image(self):
-            images = ['not_sharpen_axe', 'not_sharpen_sword']
+            images = ['sharpen_weapon_axe', 'sharpen_weapon_sword']
             return random.choice(images)
 
-        def get_image_size(self, image):
-            if 'axe' in image:
-                return {"x": -650, "y": 100, "zoom": 2.3}
-            if 'sword' in image:
-                return {"x": -1200, "y": -2500, "zoom": 4}
 
         def change_state(self, new_state):
             allowed_transitions = {
@@ -66,12 +76,13 @@ init python:
             self.points = []
             self.collected_points = 0
 
-            x, y, width, height = self.weapon_area
-
-            for i in range(10):
+            for i in range(5):
                 while True:
-                    new_x = random.randint(0, width)
-                    new_y = random.randint(0, height)
+
+                    x, y, width, height = random.choice(self.weapon_areas)
+
+                    new_x = random.randint(x, x + width - 1)
+                    new_y = random.randint(y, y + height - 1)
 
                     too_close = False
 
@@ -94,16 +105,21 @@ init python:
                     "collected": False
                 })
 
-
         def start_drawing(self, position):
+
+            if self.is_checking:
+                return
+
             if self.action_state != SharpenWeaponState.READY:
-                return #новое, дальше лень писать про новое
+                return
 
             self.state = MiniGameState.RUNNING
             self.change_state(SharpenWeaponState.DRAWING)
 
             self.is_drawing = True
             self.coordinates = [position]
+
+            self.collect_points_on_segment(position, position)
 
 
         #запись координат линии, которую рисует игрок
@@ -125,6 +141,7 @@ init python:
                 return
 
             self.coordinates.append(position)
+            self.collect_points_on_segment(last_position, position)
 
 
         def stop_drawing(self):
@@ -238,31 +255,26 @@ init python:
 
             return math.hypot(px - closest_x, py - closest_y)
 
-        #проверка собранных точек
-        def check_collected_points(self):
-            self.collected_points = 0
+        def collect_points_on_segment(self, start, end):
 
             for point in self.points:
-                point["collected"] = False
-
-                for i in range(len(self.coordinates) - 1):
-                    start = self.coordinates[i]
-                    end = self.coordinates[i + 1]
-
-                    distance = self.point_to_segment_distance(
-                        (point["x"], point["y"]),
-                        start,
-                        end
-                    )
-
-                    if distance <= 20:
-                        point["collected"] = True
-                        break
 
                 if point["collected"]:
-                        self.collected_points += 1
+                    continue
 
-            return self.collected_points==10
+                distance = self.point_to_segment_distance(
+                    (point["x"], point["y"]),
+                    start,
+                    end
+                )
+
+                if distance <= 20:
+                    point["collected"] = True
+                    self.collected_points += 1
+
+        #проверка собранных точек
+        def check_collected_points(self):
+            return self.collected_points == len(self.points)
 
         #завершение попытки
         def finish_attempt(self):

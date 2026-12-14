@@ -2,14 +2,14 @@ screen sharpen_weapon_screen(sharpen_weapon):
 
     modal True
 
-    default weapon_image = sharpen_weapon.select_weapon_image()
+    default weapon_image = sharpen_weapon.weapon_image
 
-    $ image_size = sharpen_weapon.get_image_size(weapon_image)
+    # $ image_size = sharpen_weapon.get_image_size(weapon_image)
 
-    add weapon_image:
-        zoom image_size['zoom']
-        xpos image_size['x']
-        ypos image_size['y']
+    add weapon_image
+        # zoom image_size['zoom']
+        # xpos image_size['x']
+        # ypos image_size['y']
 
     add DrawingLine(sharpen_weapon)
 
@@ -29,18 +29,18 @@ screen sharpen_weapon_screen(sharpen_weapon):
         ]
 
     for point in sharpen_weapon.points:
-        
-        if point['collected']:
-            add Solid("#55dd77"):
-                xysize (18, 18)
-                xpos point["x"] - 9
-                ypos point["y"] - 9
 
+        if point["collected"]:
+            $ point_image = "collected_point.png"
         else:
-            add Solid("#ffcc33"):
-                xysize (18, 18)
-                xpos point["x"] - 9
-                ypos point["y"] - 9
+            $ point_image = "def_point.png"
+
+        add point_image:
+            xysize (35, 35)
+            xpos point["x"]
+            ypos point["y"]
+            xanchor 0.5
+            yanchor 0.5
 
     #отпускаем мышку
     key "mouseup_1" action Function(

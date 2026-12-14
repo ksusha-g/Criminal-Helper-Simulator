@@ -38,7 +38,4 @@ screen clean_weapon_screen(clean_weapon):
         text_bold True
         action Show("minigame_help", game=clean_weapon)
 
-    textbutton 'Вернуться к прилавку':
-        xalign 0.5
-        yalign 0.9
-        action Return('exit')
+    use return_to_counter(Return("exit"))
