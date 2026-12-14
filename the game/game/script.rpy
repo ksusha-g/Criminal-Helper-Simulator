@@ -4,7 +4,7 @@ transform client_size:
     xalign 0.5
 
 define e = Character(
-    'game.current_day.current_client.name',
+    'current_interaction_character.name',
     dynamic=True,
     color="#000000",
     screen='dialogs'
@@ -24,6 +24,18 @@ default result = None
 default result_screen = None
 default screen_name = None
 
+#История
+default story_manager = None
+default story_event_completed = {}
+default today_events = []
+
+default current_interaction_character = None
+default is_story_encounter = False
+default story_flags = {}
+default current_story_comments = {}
+default current_story_event = None
+
+
 
 label start:
 
@@ -33,7 +45,10 @@ label start:
     $ player = Player("Герой")
     $ game = Game(player, game_data.clients)
 
-    'Добро пожаловать в игру!'
+    $ story_manager = StoryManager(
+        STORY_CHARACTERS,
+        STORY_EVENTS
+    )
 
     jump new_day
 
@@ -52,17 +67,54 @@ label new_day:
     scene background
     hide screen newspaper_screen
 
-    #ИЗМЕНЕНО: проверяем, удалось ли начать новый день
-    #start_day() возвращает False, если репутация слишком низкая
     $ day_started = game.start_day()
 
     if not day_started:
         jump close_market
 
+    window hide
     'Начался день [game.day_number]'
+    window hide
+
+    call run_story_events
 
     jump client_interaction
 
+label run_story_events:
+
+    $ today_events = story_manager.get_events(
+        game.day_number,
+        story_event_completed
+    )
+
+    while today_events:
+        $ current_story_event = today_events.pop(0)
+
+        $ current_interaction_character = story_manager.characters[
+            current_story_event.character_id
+        ]
+
+        $ current_story_comments = current_story_event.comments
+        $ is_story_encounter = True
+
+        # Временная отладка
+        $ print("EVENT:", current_story_event.event_id)
+        $ print("EVENT COMMENTS:", current_story_event.comments)
+        $ print("CURRENT COMMENTS:", current_story_comments)
+
+        call expression current_story_event.label
+
+        $ story_manager.complete_event(
+            current_story_event,
+            story_event_completed
+        )
+
+        $ current_story_comments = {}
+        $ current_story_event = None
+        $ current_interaction_character = None
+        $ is_story_encounter = False
+
+    return
 
 label finish_day:
 
@@ -80,22 +132,26 @@ label finish_day:
 
 label client_interaction:
 
+    $ is_story_encounter = False
+    $ current_interaction_character = game.current_day.current_client
+
     scene background
 
-    show expression game.current_day.current_client.image as character at client_size
+    show expression current_interaction_character.image as character at client_size
     show table
     show screen newspaper_screen
     show screen states
 
-    e '[game.current_day.current_client.phrase]'
+    e '[current_interaction_character.phrase]'
 
     menu:
 
         "Помочь":
+            $ task = current_interaction_character.tasks[0]
             jump start_task
 
         "Отказать":
-            e '[game.current_day.current_client.reject]'
+            e '[current_interaction_character.reject]'
             $ game.current_day.statistics.add_refused_client()
             jump next_client
 
@@ -116,15 +172,12 @@ label next_client:
 
 
 label start_task:
-
     hide character
     hide table
     hide screen newspaper_screen
     hide background
     hide screen states
-
-    $ task = game.current_day.current_client.tasks[0]
-
+    
     $ minigame = MiniGameFactory.create_minigame(task)
 
     if minigame is None:
@@ -147,16 +200,34 @@ label start_task:
 
 #НОВОЕ: отдельный label для обработки результатов, чтобы не дублировать одинаковую логику
 label task_result:
+    scene background
+
+    show expression current_interaction_character.image as character at client_size
+    show table
+    show screen newspaper_screen
+    show screen states
 
     if result == MiniGameResult.BAD:
 
-        e '[game.current_day.current_client.get_comment("bad")]'
+        e '[get_interaction_comment(current_interaction_character, "bad", current_story_comments)]'
 
         menu:
 
-            "Вернуться к прилавку":
+            "Вернуться":
 
-                $ game.apply_task_result(task, result)
+                $ game.apply_task_result(
+                    task,
+                    result,
+                    not is_story_encounter
+                )
+
+                if is_story_encounter:
+                    $ story_manager.apply_result(
+                        current_story_event.event_id,
+                        result,
+                        story_flags
+                    )
+                    jump finish_story_encounter
 
                 jump next_client
 
@@ -167,35 +238,63 @@ label task_result:
 
     elif result == MiniGameResult.MEDIUM:
 
-        e '[game.current_day.current_client.get_comment("medium")]'
+        e '[get_interaction_comment(current_interaction_character, "medium", current_story_comments)]'
 
         menu:
 
-            "Вернуться к прилавку":
+            "Вернуться":
 
-                $ game.apply_task_result(task, result)
+                $ game.apply_task_result(
+                    task,
+                    result,
+                    not is_story_encounter
+                )
+
+                if is_story_encounter:
+                    $ story_manager.apply_result(
+                        current_story_event.event_id,
+                        result,
+                        story_flags
+                    )
+                    jump finish_story_encounter
 
                 jump next_client
 
 
     elif result == MiniGameResult.GOOD:
 
-        e '[game.current_day.current_client.get_comment("good")]'
+        e '[get_interaction_comment(current_interaction_character, "good", current_story_comments)]'
 
         menu:
 
-            "Вернуться к прилавку":
+            "Вернуться":
 
-                $ game.apply_task_result(task, result)
+                $ game.apply_task_result(
+                    task,
+                    result,
+                    not is_story_encounter
+                )
+
+                if is_story_encounter:
+                    $ story_manager.apply_result(
+                        current_story_event.event_id,
+                        result,
+                        story_flags
+                    )
+                    jump finish_story_encounter
 
                 jump next_client
 
 
-    # НОВОЕ: защита от неожиданного результата
     else:
 
         'Не удалось определить результат мини-игры.'
 
-        jump client_interaction
+        if is_story_encounter:
+            jump finish_story_encounter
 
+        jump client_interaction
+        
+
+label finish_story_encounter:
     return
