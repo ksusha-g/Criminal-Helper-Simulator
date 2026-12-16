@@ -1,6 +1,7 @@
+define you = Character("Я",
+    screen='dialogs_self')
 define ofela = Character("Офеля",
     screen='dialogs')
-define you = "Я"
 
 
 label ofela_day_1:
