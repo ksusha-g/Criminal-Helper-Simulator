@@ -7,6 +7,8 @@ init python:
 
             self.start_hour = start_hour
             self.current_hour = start_hour
+            self.end_hour = 20
+            self.client_duration = 2
 
             self.clients_number = 6
             self.clients = []
@@ -35,21 +37,28 @@ init python:
 
             return True
 
-        def finish_client(self):
+        def finish_client(self, is_story=False):
             if self.state != DayState.PLAYING:
                 return False
-            self.completed_clients += 1
-            #мини-игра длится 2 часа игрового времени
-            self.current_hour += 2 #мб потом вынести, чтоюы не было магическим числом
 
-            if self.completed_clients >= self.clients_number:
+            self.current_hour += self.client_duration
+
+            if not is_story:
+                self.completed_clients += 1
+
+            if (
+                self.current_hour >= self.end_hour
+                or self.completed_clients >= self.clients_number
+            ):
                 self.finish()
-                return
+                return True
 
-            self.current_client = self.clients[self.completed_clients]
+            if not is_story:
+                self.current_client = self.clients[self.completed_clients]
 
             return True
 
+        
         def finish(self):
             if self.state == DayState.FINISHED:
                 return False

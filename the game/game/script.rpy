@@ -78,6 +78,9 @@ label new_day:
 
     call run_story_events
 
+    if game.current_day.state == DayState.FINISHED:
+        jump finish_day
+
     jump client_interaction
 
 label run_story_events:
@@ -87,7 +90,7 @@ label run_story_events:
         story_event_completed
     )
 
-    while today_events:
+    while today_events and game.current_day.state == DayState.PLAYING:
         $ current_story_event = today_events.pop(0)
 
         $ current_interaction_character = story_manager.characters[
@@ -297,4 +300,5 @@ label task_result:
         
 
 label finish_story_encounter:
+    $ game.current_day.finish_client(is_story=True)
     return

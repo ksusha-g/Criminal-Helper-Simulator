@@ -4,10 +4,11 @@ screen states():
         xalign 0.01
         zoom 0.7
 
-    text [game.current_day.get_time()]:
-        size 70
-        xalign 0.99
-        ypos 5
+    $ time_image = "images/time/time{}.png".format(
+        game.current_day.current_hour
+    )
+
+    add time_image
 
     text [player.get_money()]:
         size 70
