@@ -1,4 +1,5 @@
 screen sharpen_weapon_screen(sharpen_weapon):
+    use minigame_background
 
     modal True
 

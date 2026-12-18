@@ -1,4 +1,5 @@
 screen alchemy_screen(alchemy):
+    use minigame_background
 
     modal True
 

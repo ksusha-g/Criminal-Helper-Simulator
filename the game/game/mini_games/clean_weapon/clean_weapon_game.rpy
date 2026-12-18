@@ -1,14 +1,15 @@
 screen clean_weapon_screen(clean_weapon):
-    
+    use minigame_background
+
     text 'Очищено на [int(clean_weapon.clean_progress * 100)]%':
         xalign 0.5 
         yalign 0.03
 
-    add 'clean_axe.png':
+    add 'clean_sword.png':
         xpos 100
         ypos 100
 
-    add 'dirty_axe.png':
+    add 'dirty_sword.png':
         alpha clean_weapon.dirty_alpha
         
         xpos 100
