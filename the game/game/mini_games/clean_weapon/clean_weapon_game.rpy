@@ -5,15 +5,14 @@ screen clean_weapon_screen(clean_weapon):
         xalign 0.5 
         yalign 0.03
 
-    add 'clean_sword.png':
-        xpos 100
-        ypos 100
+    add clean_weapon.clean_image:
+        xpos clean_weapon.weapon_x
+        ypos clean_weapon.weapon_y
 
-    add 'dirty_sword.png':
+    add clean_weapon.dirty_image:
         alpha clean_weapon.dirty_alpha
-        
-        xpos 100
-        ypos 100
+        xpos clean_weapon.weapon_x
+        ypos clean_weapon.weapon_y
     
     draggroup:
 

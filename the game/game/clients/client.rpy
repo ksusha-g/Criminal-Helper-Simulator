@@ -14,3 +14,6 @@ init python:
                 result = result.name.lower()
 
             return self.comments.get(result, '')
+
+        def select_task(self):
+            return renpy.random.choice(self.tasks)

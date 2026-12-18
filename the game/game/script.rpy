@@ -19,6 +19,7 @@ default player = None
 
 #НОВОЕ: переменные для задания и мини-игры
 default task = None
+default requested_weapon = None
 default minigame = None
 default result = None
 default result_screen = None
@@ -105,6 +106,7 @@ label run_story_events:
         $ print("EVENT COMMENTS:", current_story_event.comments)
         $ print("CURRENT COMMENTS:", current_story_comments)
 
+        $ requested_weapon = None
         call expression current_story_event.label
 
         $ story_manager.complete_event(
@@ -136,6 +138,7 @@ label finish_day:
 label client_interaction:
 
     $ is_story_encounter = False
+    $ requested_weapon = None
     $ current_interaction_character = game.current_day.current_client
 
     scene background
@@ -150,7 +153,7 @@ label client_interaction:
     menu:
 
         "Помочь":
-            $ task = current_interaction_character.tasks[0]
+            $ task = current_interaction_character.select_task()
             jump start_task
 
         "Отказать":

@@ -1,19 +1,38 @@
 init python:
 
     class CleanWeapon(MiniGame):
-        def __init__(self, task, weapon_area):
+        def __init__(self, task, weapon_area, weapon_type=None):
             super().__init__(task)
 
-            self.weapon_area = weapon_area # область оружия
-            self.dirty_weapon = 1.0 #полностью грязное оружие
-            self.clean_progress = 0.0 # прогресс очистки, 1.0 - полностью чисты
-            self.mouse_pressed = False #держит ли тряпку мышкой
-            self.clean_amount = 0.008 #очистка за один вызов (в илеале 0.0008)
+            self.weapon_area = weapon_area
+            self.dirty_weapon = 1.0
+            self.clean_progress = 0.0
+            self.mouse_pressed = False
+            self.clean_amount = 0.008
 
-            self.axe_image = Image("dirty_axe.png")
-            self.weapon_width, self.weapon_height = renpy.image_size(
-                self.axe_image
+            self.setup_weapon(weapon_type)
+
+        def setup_weapon(self, weapon_type=None):
+
+            self.weapon_type = weapon_type or renpy.random.choice(
+                ["axe", "sword"]
             )
+
+            self.clean_image = f"clean_{self.weapon_type}.png"
+            self.dirty_image = f"dirty_{self.weapon_type}.png"
+
+            self.weapon_image = Image(self.dirty_image)
+
+            self.weapon_width, self.weapon_height = renpy.image_size(
+                self.weapon_image
+            )
+
+            if self.weapon_type == "axe":
+                self.weapon_x = 100
+                self.weapon_y = 100
+            else:
+                self.weapon_x = 0
+                self.weapon_y = 0
 
         @property
         def dirty_alpha(self): #прозрачность грязного оружия
@@ -55,15 +74,19 @@ init python:
         #проверяет находится ли тряпочка над непрозрачными 
         #пикселями оружия
         def napkin_over_weapon(self, napkin):
-            weapon_x, weapon_y, weapon_width, weapon_height = self.weapon_area
+            x = napkin.x - self.weapon_x
+            y = napkin.y - self.weapon_y
 
-            if renpy.is_pixel_opaque(
-                self.axe_image,
+            if not (0 <= x < self.weapon_width and
+                    0 <= y < self.weapon_height):
+                return False
+
+            return renpy.is_pixel_opaque(
+                self.weapon_image,
                 self.weapon_width,
                 self.weapon_height,
                 0.0,
                 0.0,
-                napkin.x,
-                napkin.y
-            ): 
-                return True
+                x,
+                y
+            )

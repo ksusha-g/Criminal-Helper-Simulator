@@ -50,6 +50,7 @@ label ofela_help_choice:
 
             # Получаем настоящий объект Task из GameData
             $ task = game_data.tasks["clean_weapon"]
+            $ requested_weapon = "axe"
 
             jump start_task
 
