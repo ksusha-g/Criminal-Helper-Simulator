@@ -18,30 +18,9 @@ label ofela_day_1:
     show screen newspaper_screen
     show screen states
 
-    ofela "Привет..."
-    ofela "Я кое-что натворил...("
+    ofela "Привет... Я кое-что натворил("
+    ofela "Ты мне поможешь?"
 
-    window hide
-    menu:
-        "Что случилось?":
-            ofela "Ну... Я нес топорик домой... В смысле, к себе домой..."
-            ofela "И там, ну, так вышло..."
-            ofela "Ты не поверишь."
-            ofela "Я подскользнулся."
-            ofela "И я- точнее топор- ну, там кто-то стоял..."
-            ofela "И там, ну, так вышло..."
-            ofela "Ты не поверишь."
-            you "Понятно."
-            ofela "Ты мне поможешь? Что мне делать?"
-
-        "Ты кто?":
-            ofela "Я Офеля."
-            ofela "Помоги пожалуйста."
-
-    jump ofela_help_choice
-
-
-label ofela_help_choice:
     window hide
     menu:
 
