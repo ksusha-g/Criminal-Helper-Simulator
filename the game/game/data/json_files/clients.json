@@ -10,7 +10,6 @@
             "good": "Отлично! Спасибо."
         },
         "tasks": [
-            "clean_weapon",
             "sharpen_weapon"
         ]
 
@@ -27,8 +26,7 @@
             "good": "А ты неплох! Скажу о тебе браткам"
         },
         "tasks": [
-            "clean_weapon",
-            "sharpen_weapon"
+            "alchemy_heal"
         ]
     }
 ]
