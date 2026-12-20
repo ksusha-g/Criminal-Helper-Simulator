@@ -10,7 +10,7 @@ init python:
             self.end_hour = 20
             self.client_duration = 2
 
-            self.clients_number = 6
+            self.clients_number = 2
             self.clients = []
             self.current_client = None
             self.completed_clients = 0
@@ -32,8 +32,6 @@ init python:
 
             self.current_client = self.clients[0]
             self.state = DayState.PLAYING
-
-            print(f'день {self.day_number}, clients: {vars(self.current_client)}')
 
             return True
 

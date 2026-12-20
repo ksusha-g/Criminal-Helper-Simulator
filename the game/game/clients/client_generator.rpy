@@ -5,11 +5,14 @@ init python:
         def __init__(self, clients):
             self.clients = clients
 
+        # def generate(self, number):
+        #     result = []
+
+        #     for i in range(number):
+        #         client = random.choice(self.clients)
+        #         result.append(client)
+
         def generate(self, number):
-            result = []
-
-            for i in range(number):
-                client = random.choice(self.clients)
-                result.append(client)
-
+            return random.sample(self.clients, number)
+        
             return result
