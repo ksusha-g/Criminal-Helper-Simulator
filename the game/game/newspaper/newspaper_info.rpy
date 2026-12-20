@@ -14,7 +14,7 @@ screen newspaper_info():
         background "#E8DFC9"
 
         vbox:
-            spacing 25
+            spacing 10
             xalign 0.5
             yalign 0.5
 
