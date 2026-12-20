@@ -15,7 +15,8 @@ init python:
         def setup_weapon(self, weapon_type=None):
 
             self.weapon_type = weapon_type or renpy.random.choice(
-                ["axe", "sword"]
+                #["axe", "sword"]
+                ["axe"] #пока что только топор
             )
 
             self.clean_image = f"clean_{self.weapon_type}.png"
@@ -28,8 +29,8 @@ init python:
             )
 
             if self.weapon_type == "axe":
-                self.weapon_x = 100
-                self.weapon_y = 100
+                self.weapon_x = 0
+                self.weapon_y = 0
             else:
                 self.weapon_x = 0
                 self.weapon_y = 0
@@ -74,8 +75,8 @@ init python:
         #проверяет находится ли тряпочка над непрозрачными 
         #пикселями оружия
         def napkin_over_weapon(self, napkin):
-            x = napkin.x - self.weapon_x
-            y = napkin.y - self.weapon_y
+            x = napkin.x - self.weapon_x + 110
+            y = napkin.y - self.weapon_y + 60
 
             if not (0 <= x < self.weapon_width and
                     0 <= y < self.weapon_height):
