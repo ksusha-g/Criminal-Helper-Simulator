@@ -126,7 +126,7 @@ screen dialogs(who, what):
     text what:
         id "what"
         xpos 1220
-        ypos 110
+        ypos 125
         xmaximum 600
         size current_size
         color "#030303"
@@ -134,19 +134,33 @@ screen dialogs(who, what):
     # Пузырёк имени.
     if who is not None:
 
-        add "gui/bubble.png":
-            xpos 1166
-            ypos 380
+        add "gui/bubble.png"
 
         text who:
             id "who"
-            xpos 1180
-            ypos 425
+            xpos 1190
+            ypos 75
             xmaximum 170
             size 25
             color "#222222"
             bold True
             text_align 0.5
+
+
+screen dialogs_self(who, what):
+
+    # Фоновое изображение диалогового окна.
+    add "images/dialogue_window_self.png"
+    $ current_size = 25 if len(what) > 150 else 30
+
+    #Текст реплик
+    text what:
+        id "what"
+        xpos 230
+        ypos 510
+        xmaximum 600
+        size current_size
+        color "#030303"
 
                
 
